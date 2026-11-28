@@ -1,0 +1,57 @@
+[
+  {
+    "check": "v02 package file hashes",
+    "count": 36,
+    "status": "PASS"
+  },
+  {
+    "check": "governed context hashes",
+    "count": 5,
+    "status": "PASS"
+  },
+  {
+    "check": "20261126T085846Z original source hashes",
+    "count": 6,
+    "status": "PASS"
+  },
+  {
+    "check": "20261126T085846Z output hashes",
+    "count": 6,
+    "status": "PASS"
+  },
+  {
+    "check": "20261126T085846Z season 2025 scope and ineligible suppression",
+    "count": 4677,
+    "status": "PASS"
+  },
+  {
+    "check": "20261126T085846Z season 2026 scope and ineligible suppression",
+    "count": 4560,
+    "status": "PASS"
+  },
+  {
+    "check": "20261128T003152Z original source hashes",
+    "count": 6,
+    "status": "PASS"
+  },
+  {
+    "check": "20261128T003152Z output hashes",
+    "count": 6,
+    "status": "PASS"
+  },
+  {
+    "check": "20261128T003152Z season 2025 scope and ineligible suppression",
+    "count": 4677,
+    "status": "PASS"
+  },
+  {
+    "check": "20261128T003152Z season 2026 scope and ineligible suppression",
+    "count": 4570,
+    "status": "PASS"
+  },
+  {
+    "check": "local pointer receipt references",
+    "count": 2,
+    "status": "PASS"
+  }
+]
