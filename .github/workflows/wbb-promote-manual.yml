@@ -1,0 +1,224 @@
+name: WBB AUTO-08 controlled manual promotion
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Prepare a plan first; promote requires a separately reviewed plan digest and environment approval'
+        type: choice
+        options: [prepare, promote]
+        default: prepare
+        required: true
+      validation_run_id:
+        description: 'Prepare: successful fresh validation run ID on the reviewed main commit'
+        type: string
+      validation_artifact_sha256:
+        description: 'Prepare: reviewed validation artifact SHA-256, without sha256: prefix'
+        type: string
+      initialize:
+        description: 'Prepare only: explicitly prepare the first provisional state initialization'
+        type: boolean
+        default: false
+      plan_run_id:
+        description: 'Promote: successful prepare run ID'
+        type: string
+      approved_plan_artifact_sha256:
+        description: 'Promote: exact plan artifact SHA-256 you reviewed, without sha256: prefix'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: wbb-analytics-state-manual
+  cancel-in-progress: false
+
+env:
+  ENGINE_SHA: ${{ vars.WBB_ENGINE_SHA }}
+  AUTO_VALIDATE: ${{ vars.WBB_AUTO_VALIDATE }}
+  AUTO_PROMOTE: ${{ vars.WBB_AUTO_PROMOTE }}
+  STATE_WRITER_APP_ID: ${{ vars.WBB_STATE_WRITER_APP_ID }}
+  STATE_WRITER_ATTESTATION: ${{ vars.WBB_STATE_WRITER_ATTESTATION }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  prepare:
+    if: github.repository == 'kbsmd-sportsmusicdata/wbb-analytics-intel' && github.ref == 'refs/heads/main' && github.actor == 'kbsmd-sportsmusicdata' && github.triggering_actor == 'kbsmd-sportsmusicdata' && inputs.operation == 'prepare'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out reviewed engine
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: intelligence
+          persist-credentials: false
+      - name: Verify reviewed installation
+        run: python3 intelligence/auto08/verify_installation.py
+      - name: Set up standard runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install exact dependencies
+        run: python -m pip install -r intelligence/requirements.txt
+      - name: Read state into an isolated checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: analytics-state
+          path: state
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare the exact transaction without remote writes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATION_RUN: ${{ inputs.validation_run_id }}
+          VALIDATION_DIGEST: ${{ inputs.validation_artifact_sha256 }}
+          INITIALIZE: ${{ inputs.initialize }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$INITIALIZE" == 'true' ]]; then args+=(--initialize); fi
+          python intelligence/engine/manual_promotion.py prepare --engine-sha "$ENGINE_SHA" --store state --out "$RUNNER_TEMP/promotion-plan" --run-id "$VALIDATION_RUN" --artifact-sha256 "$VALIDATION_DIGEST" "${args[@]}"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = json.loads((Path(os.environ['RUNNER_TEMP']) / 'promotion-plan/plan.json').read_text())
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('### Prepared provisional transaction — no remote state write\n\n```json\n' + json.dumps(p, indent=2) + '\n```\n')
+          PY
+      - name: Retain the public promotion plan for review
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: auto08-promotion-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/promotion-plan/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Show the exact artifact digest to approve separately
+        env:
+          DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          echo "Plan artifact SHA-256: $DIGEST" >> "$GITHUB_STEP_SUMMARY"
+
+  inspect:
+    if: github.repository == 'kbsmd-sportsmusicdata/wbb-analytics-intel' && github.ref == 'refs/heads/main' && github.actor == 'kbsmd-sportsmusicdata' && github.triggering_actor == 'kbsmd-sportsmusicdata' && inputs.operation == 'promote'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      status: ${{ steps.inspect.outputs.status }}
+    steps:
+      - name: Check out reviewed engine
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: intelligence
+          persist-credentials: false
+      - name: Verify reviewed installation
+        run: python3 intelligence/auto08/verify_installation.py
+      - name: Set up standard runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install exact dependencies
+        run: python -m pip install -r intelligence/requirements.txt
+      - name: Read current state without write credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: analytics-state
+          path: state
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspect the separately approved plan digest
+        id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_RUN: ${{ inputs.plan_run_id }}
+          PLAN_DIGEST: ${{ inputs.approved_plan_artifact_sha256 }}
+        run: |
+          set -euo pipefail
+          python intelligence/engine/manual_promotion.py inspect --engine-sha "$ENGINE_SHA" --store state --out "$RUNNER_TEMP/inspection" --run-id "$PLAN_RUN" --artifact-sha256 "$PLAN_DIGEST"
+
+  publish:
+    needs: inspect
+    if: needs.inspect.outputs.status == 'PLAN_READY' && inputs.operation == 'promote'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: analytics-promotion
+      url: https://github.com/kbsmd-sportsmusicdata/wbb-analytics-intel/actions/runs/${{ github.run_id }}
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check out reviewed engine after approval
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: intelligence
+          persist-credentials: false
+      - name: Verify reviewed installation
+        run: python3 intelligence/auto08/verify_installation.py
+      - name: Set up standard runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install exact dependencies
+        run: python -m pip install -r intelligence/requirements.txt
+      - name: Read current state with credentials persistence disabled
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: analytics-state
+          path: state
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recheck the plan after approval using only read access
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_RUN: ${{ inputs.plan_run_id }}
+          PLAN_DIGEST: ${{ inputs.approved_plan_artifact_sha256 }}
+        run: |
+          set -euo pipefail
+          python intelligence/engine/manual_promotion.py inspect --engine-sha "$ENGINE_SHA" --store state --out "$RUNNER_TEMP/post-approval-inspection" --run-id "$PLAN_RUN" --artifact-sha256 "$PLAN_DIGEST"
+      - name: Mint a short-lived token for the installed state writer only
+        id: writer
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ vars.WBB_STATE_WRITER_APP_ID }}
+          private-key: ${{ secrets.WBB_STATE_WRITER_APP_PRIVATE_KEY }}
+          owner: kbsmd-sportsmusicdata
+          repositories: wbb-analytics-intel
+          permission-contents: write
+          skip-token-revoke: false
+      - name: Recheck all bindings and push only the approved state commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE_WRITE_TOKEN: ${{ steps.writer.outputs.token }}
+          PLAN_RUN: ${{ inputs.plan_run_id }}
+          PLAN_DIGEST: ${{ inputs.approved_plan_artifact_sha256 }}
+        run: |
+          set -euo pipefail
+          python intelligence/engine/manual_promotion.py publish --engine-sha "$ENGINE_SHA" --store state --out "$RUNNER_TEMP/publication" --run-id "$PLAN_RUN" --artifact-sha256 "$PLAN_DIGEST"
+      - name: Record the attempt honestly
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/publication"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'publication/attempt.json'
+          p.write_text(json.dumps(dict(job_status=os.environ['JOB_STATUS'], run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'], pointer_disposition='SEE_VERIFIED_RESULT_OR_UNKNOWN'), indent=2) + '\n')
+          PY
+      - name: Retain public publication evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: auto08-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publication/
+          if-no-files-found: error
+          retention-days: 14

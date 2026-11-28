@@ -1,6 +1,7 @@
 """Read-only installation and original-fixture checks; never creates release state."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 import zipfile
@@ -15,8 +16,13 @@ def verify(root=ROOT):
     errors = []
     workflows = {p.name for p in (root / ".github/workflows").glob("*")
                  if p.suffix.lower() in (".yml", ".yaml")}
-    if workflows != {"wbb-parity-only.yml"}:
+    if workflows != {"wbb-parity-only.yml", "wbb-promote-manual.yml"}:
         errors.append("UNREVIEWED_WORKFLOW_INVENTORY")
+    for name in workflows:
+        body = (root / '.github/workflows' / name).read_text()
+        event_block = body.split('\non:', 1)[-1].split('\npermissions:', 1)[0]
+        if re.findall(r'^  ([a-z_]+):', event_block, re.M) != ['workflow_dispatch']:
+            errors.append('AUTOMATIC_OR_UNKNOWN_WORKFLOW_EVENT: ' + name)
     for name, expected in manifest.items():
         p = root / name
         if not p.resolve().is_relative_to(root) or p.is_symlink():
