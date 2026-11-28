@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "check": "baseline only: no false transitions or referrals",
+      "status": "PASS"
+    },
+    {
+      "check": "paired current counts",
+      "status": "PASS"
+    },
+    {
+      "check": "historical vintage unchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "current transitions",
+      "status": "PASS"
+    },
+    {
+      "check": "independent exact event-key parity",
+      "status": "PASS"
+    },
+    {
+      "check": "expected frozen signal counts",
+      "status": "PASS"
+    },
+    {
+      "check": "source receipt linkage",
+      "status": "PASS"
+    },
+    {
+      "check": "all evidence scopes",
+      "status": "PASS"
+    },
+    {
+      "check": "five distinct referrals subset of events",
+      "status": "PASS"
+    },
+    {
+      "check": "121 transition rows unique",
+      "status": "PASS"
+    },
+    {
+      "check": "all pages byte budget",
+      "status": "PASS"
+    },
+    {
+      "check": "corrupt signal page rejected",
+      "status": "PASS"
+    }
+  ],
+  "distinct_signal_player_team_keys": 232,
+  "engine_sha256": "4e99f1374d25e761f7838ff0664e80d684d7e72cd7b1f21f562c05933d2c24d0",
+  "integrity": {
+    "baseline_only": {
+      "files": 14,
+      "max_bytes": 2472,
+      "status": "FEED_INTEGRITY_PASS"
+    },
+    "paired_feed": {
+      "files": 91,
+      "max_bytes": 16238,
+      "status": "FEED_INTEGRITY_PASS"
+    }
+  },
+  "reader": "pyarrow",
+  "referrals": 5,
+  "signals": 415,
+  "source_runs": [
+    "20261126T085846Z",
+    "20261128T003152Z"
+  ],
+  "status": "FROZEN_FEED_AUDIT_PASS",
+  "test_only": true
+}

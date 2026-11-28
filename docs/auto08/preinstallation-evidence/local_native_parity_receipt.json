@@ -1,0 +1,129 @@
+{
+  "byte_identical": 12,
+  "engine_sha256": "4e99f1374d25e761f7838ff0664e80d684d7e72cd7b1f21f562c05933d2c24d0",
+  "file_checks": [
+    {
+      "byte_identical": true,
+      "columns": 216,
+      "file": "season=2025/enhanced_players.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 4677,
+      "run": "20261126T085846Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 13,
+      "file": "season=2025/film_review_topics.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 7069,
+      "run": "20261126T085846Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 12,
+      "file": "season=2025/reference_verification.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 510,
+      "run": "20261126T085846Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 216,
+      "file": "season=2026/enhanced_players.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 4560,
+      "run": "20261126T085846Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 13,
+      "file": "season=2026/film_review_topics.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 4671,
+      "run": "20261126T085846Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 12,
+      "file": "season=2026/reference_verification.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 510,
+      "run": "20261126T085846Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 216,
+      "file": "season=2025/enhanced_players.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 4677,
+      "run": "20261128T003152Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 13,
+      "file": "season=2025/film_review_topics.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 7069,
+      "run": "20261128T003152Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 12,
+      "file": "season=2025/reference_verification.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 510,
+      "run": "20261128T003152Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 216,
+      "file": "season=2026/enhanced_players.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 4570,
+      "run": "20261128T003152Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 13,
+      "file": "season=2026/film_review_topics.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 4930,
+      "run": "20261128T003152Z",
+      "semantic_match": true
+    },
+    {
+      "byte_identical": true,
+      "columns": 12,
+      "file": "season=2026/reference_verification.csv",
+      "numeric_format_cells": 0,
+      "numeric_format_columns": [],
+      "rows": 510,
+      "run": "20261128T003152Z",
+      "semantic_match": true
+    }
+  ],
+  "files_passed": 12,
+  "reader": "pyarrow",
+  "status": "PYARROW_PARITY_PASS"
+}

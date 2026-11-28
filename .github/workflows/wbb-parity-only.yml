@@ -1,0 +1,116 @@
+# Proposed installation only. Manual dispatch requires separate authorization.
+name: WBB AUTO-08 parity-only
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wbb-auto08-parity-only
+  cancel-in-progress: false
+
+jobs:
+  parity:
+    if: github.repository == 'kbsmd-sportsmusicdata/wbb-analytics-intel' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ENGINE_SHA: ${{ vars.WBB_ENGINE_SHA }}
+      SOURCE_SHA: ced59886b3ee183503f1697db3acd42ba562af52
+    steps:
+      - name: Require the reviewed installed commit
+        env:
+          ANALYTICS_REPO: ${{ vars.WBB_ANALYTICS_REPOSITORY }}
+          AUTO_VALIDATE: ${{ vars.WBB_AUTO_VALIDATE }}
+          AUTO_PROMOTE: ${{ vars.WBB_AUTO_PROMOTE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ANALYTICS_REPO" == 'kbsmd-sportsmusicdata/wbb-analytics-intel' ]]
+          [[ "$ENGINE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$ENGINE_SHA" == "$GITHUB_SHA" ]]
+          [[ "$AUTO_VALIDATE" == 'false' && "$AUTO_PROMOTE" == 'false' ]]
+      - name: Check out reviewed engine
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kbsmd-sportsmusicdata/wbb-analytics-intel
+          ref: ${{ vars.WBB_ENGINE_SHA }}
+          path: intelligence
+          persist-credentials: false
+      - name: Verify installation and original accepted archive
+        run: python3 intelligence/auto08/verify_installation.py
+      - name: Set up standard candidate runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install exact candidate dependencies
+        run: python -m pip install -r intelligence/requirements.txt
+      - name: Check out public immutable source fixture
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kbsmd-sportsmusicdata/wcbb-espn-analytics-pipeline
+          ref: ced59886b3ee183503f1697db3acd42ba562af52
+          path: fixture-source
+          persist-credentials: false
+      - name: Run controls, accepted-release audit and both parity gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          [[ "$(git -C intelligence rev-parse HEAD)" == "$ENGINE_SHA" ]]
+          [[ "$(git -C fixture-source rev-parse HEAD)" == "$SOURCE_SHA" ]]
+          python -m pip freeze > evidence/runtime.txt
+          python -m pytest -q intelligence/tests --junitxml=evidence/control-tests.xml
+          git -C fixture-source archive --format=zip --prefix=fixture/ "$SOURCE_SHA" data/reference data/processed data/benchmarks > "$RUNNER_TEMP/source-fixture.zip"
+          python intelligence/engine/audit_v02.py intelligence/fixtures/v02.zip "$RUNNER_TEMP/source-fixture.zip" evidence/v02-audit.json
+          python intelligence/engine/parity.py --source "$RUNNER_TEMP/source-fixture.zip" --v02 intelligence/fixtures/v02.zip --out "$RUNNER_TEMP/parity" --reader pyarrow
+          cp "$RUNNER_TEMP/parity/parity_receipt.json" evidence/
+          python intelligence/engine/fixture_feed_audit.py --parity "$RUNNER_TEMP/parity" --out "$RUNNER_TEMP/feed-parity"
+          cp "$RUNNER_TEMP/feed-parity/feed_audit_receipt.json" evidence/
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'intelligence/engine')
+          from runner import fingerprint
+          p = json.loads(Path('evidence/parity_receipt.json').read_text())
+          f = json.loads(Path('evidence/feed_audit_receipt.json').read_text())
+          assert p['status'] == 'PYARROW_PARITY_PASS' and p['reader'] == 'pyarrow'
+          assert p['files_passed'] == 12 and len(p['file_checks']) == 12
+          assert all(x['semantic_match'] for x in p['file_checks'])
+          assert f['status'] == 'FROZEN_FEED_AUDIT_PASS' and f['reader'] == 'pyarrow'
+          assert len(f['checks']) == 12 and all(x['status'] == 'PASS' for x in f['checks'])
+          assert p['engine_sha256'] == f['engine_sha256'] == fingerprint()
+          result = dict(status='AUTO08_PARITY_ONLY_PASS', engine_commit=os.environ['ENGINE_SHA'],
+                        engine_sha256=fingerprint(), source_commit=os.environ['SOURCE_SHA'],
+                        github_run_id=os.environ['GITHUB_RUN_ID'], github_run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                        source_runs=f['source_runs'], native_files=12, feed_checks=12,
+                        production_authorized=False, combined_denominator_authorized=False,
+                        pointer_disposition='NOT_TOUCHED', promotion_performed=False)
+          Path('evidence/acceptance.json').write_text(json.dumps(result, indent=2) + '\n')
+          PY
+      - name: Record attempt without state access
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path('evidence/attempt.json').write_text(json.dumps(dict(
+              status=os.environ['JOB_STATUS'], mode='parity-only',
+              engine_sha=os.environ.get('ENGINE_SHA'), workflow_sha=os.environ['GITHUB_SHA'],
+              run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+              pointer_disposition='NOT_TOUCHED', promotion_performed=False,
+              production_authorized=False, combined_denominator_authorized=False), indent=2) + '\n')
+          PY
+      - name: Retain private review receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: auto08-parity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14

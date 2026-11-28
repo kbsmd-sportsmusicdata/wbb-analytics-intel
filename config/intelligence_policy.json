@@ -1,0 +1,13 @@
+{
+  "version": "WBB_INTELLIGENCE_FEED_0.3.1",
+  "max_file_bytes": 16384,
+  "max_referrals": 5,
+  "current_api_season": 2026,
+  "min_efg_change_pp": 5,
+  "min_usage_change_pp": 2,
+  "max_stable_turnover_change_pp": 1,
+  "min_turnover_increase_pp": 2,
+  "min_peer_n": 30,
+  "selection_order": ["NEWLY_ELIGIBLE_MODELED_TOPIC", "NEW_QUALIFYING_MODELED_TOPIC", "EFFICIENCY_AND_DISCIPLINE", "RESPONSIBILITY_WITH_STABLE_COST", "RESPONSIBILITY_COST_REVIEW"],
+  "interpretation": "Analyst-proposed descriptive referral rules, not validated outcome thresholds. No ranking or composite; no matched-window growth, skill confirmation, or causal inference."
+}

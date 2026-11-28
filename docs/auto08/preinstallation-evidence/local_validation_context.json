@@ -1,0 +1,16 @@
+{
+  "accepted_reference_archive_verified": true,
+  "source": "https://chatgpt.com/library/file/libfile_e01467d4f9348191b78eb93685f97563",
+  "accepted_reference_sha256": "490fd208b00d3b967411f6245db72f171c43550f62659418e8875a46e3de867e",
+  "native_receipt": "local_native_parity_receipt.json",
+  "feed_receipt": "local_feed_parity_receipt.json",
+  "runtime": {
+    "python": "3.9.6",
+    "pyarrow": "17.0.0",
+    "numpy": "2.0.2",
+    "pandas": "2.2.3",
+    "pytest": "8.3.4"
+  },
+  "proposed_python311_pyarrow22_github_runtime_verified": false,
+  "production_authorized": false
+}
