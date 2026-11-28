@@ -1,4 +1,4 @@
-# WBB analytics intel
+# WBB Analytics Intel
 
 Governed NCAA Division I women's basketball analytics engine in the private repository `kbsmd-sportsmusicdata/wbb-analytics-intel`.
 
