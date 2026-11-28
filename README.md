@@ -2,7 +2,7 @@
 
 Governed NCAA Division I women's basketball analytics engine in the private repository `kbsmd-sportsmusicdata/wbb-analytics-intel`.
 
-This AUTO-08 installation includes the unchanged v0.3.1 analytical engine, governed references, 61 control tests, the exact accepted v0.2 archive, and a manual-only parity workflow. Local PyArrow 17 verification reproduced all 12 accepted native outputs byte-for-byte and passed all 12 independent feed checks. The proposed GitHub Python 3.11/PyArrow 22 runtime still requires an authorized manual run.
+This AUTO-08 installation includes the unchanged v0.3.1 analytical engine, governed references, 61 control tests, the exact accepted v0.2 archive, and a manual workflow for parity and read-only fresh validation. GitHub Python 3.11/PyArrow 22 parity has passed all 61 controls, 12 native comparisons and 12 independent feed checks. Fresh validation can consume a successful source refresh's run-bound publication artifact; it does not promote the candidate.
 
 Start with [the next steps and parity runbook](docs/auto08/NEXT_STEPS.md). Preinstallation topology and control findings are recorded in [the inspection report](docs/auto08/INSPECTION_REPORT.md).
 
@@ -16,7 +16,7 @@ Start with [the next steps and parity runbook](docs/auto08/NEXT_STEPS.md). Prein
 | `tests/` | Original 61 control tests |
 | `fixtures/v02.zip` | Exact accepted v0.2 reference archive |
 | `auto08/` | Installation integrity manifest and read-only fixture verifier |
-| `.github/workflows/wbb-parity-only.yml` | Manual dispatch only, read-only token and private receipts |
+| `.github/workflows/wbb-parity-only.yml` | Manual dispatch only; mandatory parity, optional fresh validation, read-only token and private receipts |
 | `docs/auto08/` | Runbook, contracts, proposed controls and preinstallation evidence |
 
 Run `python3 auto08/verify_installation.py` to check the installed files and original archive. No custom credential is required for parity. The workflow requires repository variables identifying this exact repository, the reviewed installed commit, and `WBB_AUTO_VALIDATE=false` / `WBB_AUTO_PROMOTE=false`.

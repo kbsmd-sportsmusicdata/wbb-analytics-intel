@@ -1,6 +1,6 @@
 # AUTO 08 next steps and parity runbook
 
-The installed files are prepared for the first manual parity run in the private repository `kbsmd-sportsmusicdata/wbb-analytics-intel`. Installation does not establish standard-runtime acceptance or authorize a production release.
+The manual workflow in `kbsmd-sportsmusicdata/wbb-analytics-intel` has passed standard-runtime parity on GitHub. The repaired run is [46140628864](https://github.com/kbsmd-sportsmusicdata/wbb-analytics-intel/actions/runs/46140628864). Production promotion remains subject to enforced state protection and the remaining live acceptance controls.
 
 ## Installation configuration
 
@@ -17,16 +17,18 @@ Repository variables must be:
 
 The installation receipt identifies the final engine commit and whether these values were verified remotely. No personal token or state-write secret is needed for parity. The workflow uses the built-in token with `contents: read` and checks out the public source fixture at `ced59886b3ee183503f1697db3acd42ba562af52`.
 
-## First manual run
+## Manual parity or fresh validation
 
-Workflow execution requires separate authorization. Once authorized:
+For a reviewed, authorized execution:
 
-1. Open this repository's **Actions** tab and choose **WBB AUTO-08 parity-only**.
-2. Select **Run workflow** on `main`.
+1. Open this repository's **Actions** tab and choose **WBB AUTO-08 manual validation**.
+2. Select **Run workflow** on `main`. Leave `upstream_run_id` blank for parity only; provide the successful source refresh run ID for fresh read-only validation.
 3. Wait for completion, then download `auto08-parity-<run-id>-<attempt>` from the private run.
 4. Require all 61 controls to pass and inspect the runtime, accepted-reference audit, native parity, feed parity and acceptance receipts below.
 
-The workflow has no automatic event, state checkout, write credential or promotion job. It does not need the state branch. Changing `main` later requires review and a deliberate update to `WBB_ENGINE_SHA`; a mismatched pin blocks the run.
+Parity-only execution has no state checkout. Fresh validation reads the separate state branch. The workflow has no automatic event, write credential or promotion job. Changing `main` later requires review and a deliberate update to `WBB_ENGINE_SHA`; a mismatched pin blocks the run.
+
+Fresh validation reads `analytics-state` with repository read access and writes candidate artifacts only in the temporary runner. It verifies the exact source run, attempt, publication SHA, manifest hash and native data contracts, then produces `fresh_validation.json` and candidate intelligence. No state pointer is updated. With no prior accepted release, the feed has no comparison leads. A duplicate accepted source is labeled `NO_CHANGE`.
 
 ## Acceptance evidence
 
@@ -40,12 +42,12 @@ The workflow has no automatic event, state checkout, write credential or promoti
 
 An attempt receipt or green upload step alone is insufficient. Preserve failure logs and diagnose discrepancies; do not replace the accepted fixture or relax its expected checksum.
 
-## After parity is accepted
+## Remaining promotion controls
 
 1. Resolve enforceable protection for `main` and `analytics-state`. The preinstallation UI reported that private rulesets would not be enforced under the current account setup. JSON proposals under `configuration/` are not proof of active controls. Required reviewers for private deployment environments have separate plan requirements.
-2. Review and authorize upstream publication binding in the separate source repository. Its refresh workflow currently lacks a current-attempt artifact tying a successful run to the exact publication commit and manifest.
-3. Review a private orchestration design for fresh validation. The original combined source-host workflow is not installed; moving it unchanged here would not subscribe to another repository's `workflow_run` event.
-4. Authorize a fresh **validate** run, with no state-write credential, then review its candidate and binding evidence.
+2. Verify a successful source refresh's `wbb-publication-binding-<attempt>` artifact against its exact publication commit. The source refresh workflow now emits this artifact only after a successful push.
+3. Use this private manual workflow for fresh validation. Automatic orchestration remains disabled; moving a source-host listener here would not subscribe to another repository's `workflow_run` event.
+4. Review the fresh candidate, `fresh_validation.json` and binding evidence before considering state promotion.
 5. After enforced controls and a supported approval mechanism exist, authorize a narrowly scoped state writer and first fresh promotion. Do not initialize a pointer from historical fixtures.
 6. Complete connector retrieval, duplicate/failure/rollback/concurrency recovery, and two successful fresh cycles before considering automatic workflows or schedules.
 

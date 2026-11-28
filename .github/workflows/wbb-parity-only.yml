@@ -1,11 +1,17 @@
 # Proposed installation only. Manual dispatch requires separate authorization.
-name: WBB AUTO-08 parity-only
+name: WBB AUTO-08 manual validation
 
 on:
   workflow_dispatch:
+    inputs:
+      upstream_run_id:
+        description: 'Optional successful source refresh run ID for fresh read-only validation'
+        type: string
+        required: false
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: wbb-auto08-parity-only
@@ -103,17 +109,79 @@ jobs:
                         pointer_disposition='NOT_TOUCHED', promotion_performed=False)
           Path('evidence/acceptance.json').write_text(json.dumps(result, indent=2) + '\n')
           PY
+      - name: Resolve exact source publication from its run-bound artifact
+        id: binding
+        if: inputs.upstream_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_RUN_ID: ${{ inputs.upstream_run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/candidate
+          python intelligence/engine/publication.py --repo kbsmd-sportsmusicdata/wcbb-espn-analytics-pipeline --run-id "$UPSTREAM_RUN_ID" --out evidence/candidate/binding.json
+          python -c 'import json; print("sha=" + json.load(open("evidence/candidate/binding.json"))["publication_sha"])' >> "$GITHUB_OUTPUT"
+      - name: Check out the exact fresh public source publication
+        if: steps.binding.outputs.sha != ''
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kbsmd-sportsmusicdata/wcbb-espn-analytics-pipeline
+          ref: ${{ steps.binding.outputs.sha }}
+          path: publication-source
+          persist-credentials: false
+      - name: Validate fresh source and stage native candidate
+        if: steps.binding.outputs.sha != ''
+        env:
+          PUBLICATION_SHA: ${{ steps.binding.outputs.sha }}
+        run: |
+          set -euo pipefail
+          python intelligence/engine/runner.py --repo publication-source --commit "$PUBLICATION_SHA" --binding evidence/candidate/binding.json --out evidence/candidate/release --reader pyarrow
+      - name: Read prior accepted state without write credentials
+        if: steps.binding.outputs.sha != ''
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kbsmd-sportsmusicdata/wbb-analytics-intel
+          ref: analytics-state
+          path: validation-state
+          persist-credentials: false
+      - name: Build and verify private candidate intelligence
+        if: steps.binding.outputs.sha != ''
+        run: |
+          set -euo pipefail
+          python intelligence/engine/intelligence.py --current evidence/candidate/release --store validation-state --out evidence/candidate/intelligence > evidence/candidate/intelligence_status.json
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'intelligence/engine')
+          from intelligence import verify_feed
+          from runner import fingerprint
+          root = Path('evidence/candidate')
+          receipt = json.loads((root / 'release/receipt.json').read_text())
+          feed = json.loads((root / 'intelligence_status.json').read_text())
+          assert receipt['status'] == 'STAGED_PROVISIONAL'
+          assert receipt['reader'] == 'pyarrow' and receipt['engine_sha256'] == fingerprint()
+          assert receipt['production_authorized'] is False and receipt['combined_denominator_authorized'] is False
+          duplicate = feed.get('status') == 'NO_CHANGE'
+          result = dict(status='NO_CHANGE' if duplicate else 'FRESH_VALIDATION_PASS', source_run_id=receipt['source_run_id'],
+                        publication_sha=receipt['source_commit'], publication_binding=receipt['publication_binding'],
+                        engine_commit=os.environ['ENGINE_SHA'], engine_sha256=fingerprint(),
+                        integrity=None if duplicate else verify_feed(root / 'intelligence'), pointer_disposition='NOT_TOUCHED',
+                        comparison_status=feed.get('comparison_status'), emit_fresh_referrals=False,
+                        production_authorized=False, combined_denominator_authorized=False, promotion_performed=False)
+          Path('evidence/fresh_validation.json').write_text(json.dumps(result, indent=2) + '\n')
+          PY
       - name: Record attempt without state access
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          UPSTREAM_RUN_ID: ${{ inputs.upstream_run_id }}
         run: |
           mkdir -p evidence
           python3 - <<'PY'
           import json, os
           from pathlib import Path
           Path('evidence/attempt.json').write_text(json.dumps(dict(
-              status=os.environ['JOB_STATUS'], mode='parity-only',
+              status=os.environ['JOB_STATUS'], mode='validate' if os.environ.get('UPSTREAM_RUN_ID') else 'parity-only',
+              upstream_run_id=os.environ.get('UPSTREAM_RUN_ID') or None,
               engine_sha=os.environ.get('ENGINE_SHA'), workflow_sha=os.environ['GITHUB_SHA'],
               run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
               pointer_disposition='NOT_TOUCHED', promotion_performed=False,
