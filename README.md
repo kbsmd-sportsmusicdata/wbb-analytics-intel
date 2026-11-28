@@ -4,7 +4,7 @@ Governed NCAA Division I women's basketball analytics engine in the private repo
 
 This AUTO-08 installation includes the unchanged v0.3.1 analytical engine, governed references, 61 control tests, the exact accepted v0.2 archive, and a manual-only parity workflow. Local PyArrow 17 verification reproduced all 12 accepted native outputs byte-for-byte and passed all 12 independent feed checks. The proposed GitHub Python 3.11/PyArrow 22 runtime still requires an authorized manual run.
 
-Start with [the next steps and parity runbook](docs/auto08/NEXT_STEPS.md). Current topology and control findings are recorded in [the inspection report](docs/auto08/INSPECTION_REPORT.md).
+Start with [the next steps and parity runbook](docs/auto08/NEXT_STEPS.md). Preinstallation topology and control findings are recorded in [the inspection report](docs/auto08/INSPECTION_REPORT.md).
 
 ## Repository layout
 

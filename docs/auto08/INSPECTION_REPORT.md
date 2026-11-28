@@ -1,4 +1,6 @@
-# AUTO 08 repository inspection
+# AUTO 08 preinstallation repository inspection
+
+Retained baseline from before installation on November 28, 2026. The files and state branch have since been installed; see `NEXT_STEPS.md` for the installed workflow and remaining gates.
 
 Observed November 28, 2026. Repository metadata and files were read through the GitHub connector; settings were read through the signed-in GitHub interface. Secret values were neither requested nor read.
 
