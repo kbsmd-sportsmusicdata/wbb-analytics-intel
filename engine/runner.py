@@ -25,6 +25,8 @@ def context():
 def fingerprint():
  names=['engine/native.py','engine/runner.py','engine/state.py','engine/compare.py','engine/publication.py','engine/ci_promote.py','engine/parity.py','engine/intelligence.py','engine/operational_receipt.py','engine/readout.py','engine/fixture_feed_audit.py','config/intelligence_policy.json','config/schema_contract.json','config/context_manifest.json','requirements.txt']
  return hash_bytes(json.dumps({n:sha(ROOT/n) for n in names},sort_keys=True).encode())
+def release_id(run,engine_sha):
+ return run+'__'+VERSION.replace('.','_')+'__'+engine_sha[:16]
 class Source:
  def __init__(self,*,repo=None,archive=None,fixture_run=None,commit=None):
   self.repo=Path(repo).resolve() if repo else None; self.archive=Path(archive).resolve() if archive else None;self.fixture_run=fixture_run;self.commit=commit;self.z=None
@@ -82,7 +84,7 @@ def stage(src,out,*,reader='pyarrow',now=None,binding=None):
     frames.append(read_parquet(raw,schema[f'{y}/{f}'],reader))
    p,s,r=frames;ct=m['seasons'][str(y)];req(len(p)==ct['d1_player_rows'] and len(s)==ct['d1_skill_rows'] and int(p.d1_benchmark_eligible.sum())==ct['d1_eligible_players'],'MANIFEST_ROW_COUNTS');req(bm['seasons'][str(y)]['reference_id']==m['source_reference_ids'][str(y)] and p.retrieval_utc.eq(bm['seasons'][str(y)]['retrieved_utc']).all(),'BENCHMARK_VINTAGE_MISMATCH')
    o,t,rec=validate(p,s,r,y,run,m['source_reference_ids'][str(y)],rules);dd=tmp/f'season={y}';dd.mkdir();o.to_csv(dd/'enhanced_players.csv',index=False);t.to_csv(dd/'film_review_topics.csv',index=False);rec.to_csv(dd/'reference_verification.csv',index=False);seasons.append(dict(api_season=y,players=len(o),eligible=int(o.wx_native_exposure_eligible.sum()),skills=len(s),references=len(rec),valid_references=int(rec.valid.sum()),film_topic_records=len(t),film_topic_players=int(t.player_id.nunique()),retrieval_utc=p.retrieval_utc.iloc[0]));print('VALIDATED',run,y,flush=True)
-  req(sum(x['references'] for x in seasons)==m['reference_rows'],'REFERENCE_TOTAL_MISMATCH');eng=fingerprint();rid=run+'__'+VERSION+'__'+eng[:16]
+  req(sum(x['references'] for x in seasons)==m['reference_rows'],'REFERENCE_TOTAL_MISMATCH');eng=fingerprint();rid=release_id(run,eng)
   receipt=dict(status='TEST_ONLY_PASS' if fixture else 'STAGED_PROVISIONAL',source_run_id=run,release_id=rid,source_commit=src.commit,publication_binding=binding,context_version=CONTEXT,engine_version=VERSION,engine_sha256=eng,context_sha256=cm,source_manifest_sha256=hash_bytes(mb),source_input_sha256=inputs,seasons=seasons,reader=reader,scope='NATIVE_PROVISIONAL_ONLY',production_authorized=False,combined_denominator_authorized=False,output_sha256={str(p.relative_to(tmp)):sha(p) for p in sorted(tmp.rglob('*')) if p.is_file()});dump(tmp/'receipt.json',receipt);os.rename(tmp,out);return receipt
  finally:
   if tmp.exists():shutil.rmtree(tmp)

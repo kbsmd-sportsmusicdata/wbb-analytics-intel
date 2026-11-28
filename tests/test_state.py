@@ -20,6 +20,15 @@ def test_initialization(tmp_path):
  with pytest.raises(Blocked,match='INITIALIZATION_REQUIRED'):promote(s,a,0,False,NOW)
  assert promote(s,a,0,True,NOW)['revision']==1
  assert pointer(s)['release_id']==A+'__test'
+
+def test_generated_release_id_passes_state_verification(tmp_path):
+ import runner
+ a=fake(tmp_path/'generated',A)
+ r=json.loads((a/'receipt.json').read_text())
+ r['release_id']=runner.release_id(A,r['engine_sha256'])
+ dump(a/'receipt.json',r)
+ assert verify_release(a)[0]['release_id']==r['release_id']
+
 def test_duplicate(tmp_path):
  s,a=init(tmp_path);assert promote(s,a,1,False,NOW)['status']=='NO_CHANGE';assert pointer(s)['revision']==1
 

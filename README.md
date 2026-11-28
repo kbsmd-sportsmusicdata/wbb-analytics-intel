@@ -2,7 +2,7 @@
 
 Governed NCAA Division I women's basketball analytics engine in the private repository `kbsmd-sportsmusicdata/wbb-analytics-intel`.
 
-This AUTO-08 installation includes the unchanged v0.3.1 analytical engine, governed references, 61 control tests, the exact accepted v0.2 archive, and a manual workflow for parity and read-only fresh validation. GitHub Python 3.11/PyArrow 22 parity has passed all 61 controls, 12 native comparisons and 12 independent feed checks. Fresh validation can consume a successful source refresh's run-bound publication artifact; it does not promote the candidate.
+This AUTO-08 installation includes the v0.3.1 native calculations, governed references, 61 original control tests plus one release-ID regression test, the exact accepted v0.2 archive, and a manual workflow for parity and read-only fresh validation. Release IDs now use underscores in the version component so the existing strict state verifier accepts generated candidates. Validation requires 62 passing tests, 12 native comparisons and 12 independent feed checks. Fresh validation can consume a successful source refresh's run-bound publication artifact; it does not promote the candidate.
 
 Start with [the next steps and parity runbook](docs/auto08/NEXT_STEPS.md). Preinstallation topology and control findings are recorded in [the inspection report](docs/auto08/INSPECTION_REPORT.md).
 
@@ -12,8 +12,8 @@ Start with [the next steps and parity runbook](docs/auto08/NEXT_STEPS.md). Prein
 |---|---|
 | `main` | Reviewed engine, references, tests, original fixture and manual parity workflow |
 | `analytics-state` | Separate storage branch for accepted releases; never merge it into `main` or merge `main` into it |
-| `engine/`, `config/`, `references/` | Unchanged candidate analytical code and governed inputs |
-| `tests/` | Original 61 control tests |
+| `engine/`, `config/`, `references/` | Candidate native calculations and governed inputs, with a release-ID compatibility repair in the staging runner |
+| `tests/` | Original 61 control tests plus one generated-ID/state-verification regression test |
 | `fixtures/v02.zip` | Exact accepted v0.2 reference archive |
 | `auto08/` | Installation integrity manifest and read-only fixture verifier |
 | `.github/workflows/wbb-parity-only.yml` | Manual dispatch only; mandatory parity, optional fresh validation, read-only token and private receipts |
