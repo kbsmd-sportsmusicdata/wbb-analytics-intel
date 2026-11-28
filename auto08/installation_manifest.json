@@ -34,7 +34,7 @@
   "engine/fixture_feed_audit.py": "9c4a41dda17f4ac8c02643cfe48e52d7fceab46594991ca2ae94da3c341f8895",
   "engine/flat_reader.py": "67684e15a96c395feaf546d8f091dca4b80b433981b584f3b771e25e8dfc5de6",
   "engine/intelligence.py": "0c55624b060469053e755fb793a01865f45ee7625325302ed53cda8e7ef1bb8f",
-  "engine/manual_promotion.py": "88ccf3c0a1e3920f7d8f28fe7aa66685cc2650bf2f24ac1ccae4524850fd6529",
+  "engine/manual_promotion.py": "f388eeb62de4f47a3fda07a7a5f9b8cc25c8c2b189881a79364bc52f07086cb5",
   "engine/native.py": "ba728ba1c806c04e9971b9f96138dcfa11c118ef007551f1b6d1359e2ac1ec7a",
   "engine/operational_receipt.py": "5feae406d81c151ac0bafde80386be291ccac724b29e3f37b0dcb8335aa8b0f6",
   "engine/parity.py": "a142e8adec1f189b3c402039575dc923c07a3b2a636aa475e290e424165c42a0",
@@ -51,7 +51,7 @@
   "references/peer_benchmark_rules_v2.json": "d411fe5bd5b4e984d5e691667259306a908667c171e468667aa2b84f1a079228",
   "requirements.txt": "1a6d4de8b33ea99ae580f9fe23fb47af7c19070f8f070c608953a3fa7b9db53a",
   "tests/test_intelligence.py": "d6be59a32505052d13406cadbcfd14ba427c42c94a06aa244064a193a0ea9009",
-  "tests/test_manual_promotion.py": "8f9ae9d3adb5438cf0cf1c2abf4e67ee3b4815d149f8a98c6b3f58e31f4b1568",
+  "tests/test_manual_promotion.py": "1a9851f5ab2e926426d3202103829131e755568e0140ed194c7d8eda130bea16",
   "tests/test_publication_and_parity.py": "203f3d8c27a96dc1eeb070c19162a6b5802796d75c50a36955f2c900ca258d55",
   "tests/test_state.py": "0101d0adee5af1a66a5ff1dfe8f43ae302c22cde44842de74f4f1a3815f626f3"
 }

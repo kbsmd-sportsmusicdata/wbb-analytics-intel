@@ -384,7 +384,7 @@ def publish(store, plan_dir, validation, engine_commit):
     except Exception:
         observed = None
     if observed != plan['candidate_state_sha']:
-        return dict(status='REMOTE_PROMOTION_UNCONFIRMED', promotion_performed=False,
+        return dict(status='REMOTE_PROMOTION_UNCONFIRMED', promotion_performed=None, promotion_confirmed=False,
             remote_push_status='FAILED_OR_UNCONFIRMED', push_exit_code=result.returncode,
             expected_state_sha=plan['candidate_state_sha'], observed_state_sha=observed)
     return dict(status='ACCEPTED_PROVISIONAL', promotion_performed=True, remote_push_status='SUCCESS',
