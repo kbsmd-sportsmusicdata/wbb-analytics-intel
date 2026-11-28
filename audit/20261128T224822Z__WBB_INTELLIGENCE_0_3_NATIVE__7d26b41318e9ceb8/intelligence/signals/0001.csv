@@ -1,0 +1,1 @@
+api_season,player_id,team_id,player,team,position,signal,prior_run,current_run,prior_receipt_sha256,current_receipt_sha256,prior_retrieval,current_retrieval,games,minutes,source_possessions,prior_games,prior_source_possessions,metric_ids,evidence,film_question,scope,confirmed_capability,production_authorized,combined_denominator_authorized

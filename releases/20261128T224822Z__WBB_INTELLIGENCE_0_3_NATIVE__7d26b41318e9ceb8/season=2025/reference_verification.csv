@@ -1,0 +1,511 @@
+source_run_id,api_season,kind,group,metric,source_column,exact_n,stored_n,valid,stored_valid,quantiles_match,stored_percentile_match
+20261128T224822Z,2025,position,Center,usage,usage_pct,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,efg,EFG,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,ast40,AST_40,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,reb40,REB_40,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,ftr,FTR,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,tov,turnover_pct_display,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,assisted_rate,assisted_rate_pct,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,fingerprint_off_per100,fingerprint_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,fingerprint_def_per100,fingerprint_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,position,Center,fingerprint_total_per100,fingerprint_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,role,Center | Lower usage,efg,EFG,47,47,True,True,True,True
+20261128T224822Z,2025,role,Center | Lower usage,ast40,AST_40,47,47,True,True,True,True
+20261128T224822Z,2025,role,Center | Lower usage,tov,turnover_pct_display,47,47,True,True,True,True
+20261128T224822Z,2025,role,Center | Lower usage,fingerprint_total_per100,fingerprint_impact_total_per100,47,47,True,True,True,True
+20261128T224822Z,2025,role,Center | Typical usage,efg,EFG,49,49,True,True,True,True
+20261128T224822Z,2025,role,Center | Typical usage,ast40,AST_40,49,49,True,True,True,True
+20261128T224822Z,2025,role,Center | Typical usage,tov,turnover_pct_display,49,49,True,True,True,True
+20261128T224822Z,2025,role,Center | Typical usage,fingerprint_total_per100,fingerprint_impact_total_per100,49,49,True,True,True,True
+20261128T224822Z,2025,role,Center | Higher usage,efg,EFG,47,47,True,True,True,True
+20261128T224822Z,2025,role,Center | Higher usage,ast40,AST_40,47,47,True,True,True,True
+20261128T224822Z,2025,role,Center | Higher usage,tov,turnover_pct_display,47,47,True,True,True,True
+20261128T224822Z,2025,role,Center | Higher usage,fingerprint_total_per100,fingerprint_impact_total_per100,47,47,True,True,True,True
+20261128T224822Z,2025,position,Forward,usage,usage_pct,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,efg,EFG,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,ast40,AST_40,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,reb40,REB_40,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,ftr,FTR,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,tov,turnover_pct_display,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,assisted_rate,assisted_rate_pct,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,fingerprint_off_per100,fingerprint_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,fingerprint_def_per100,fingerprint_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,position,Forward,fingerprint_total_per100,fingerprint_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,role,Forward | Lower usage,efg,EFG,312,312,True,True,True,True
+20261128T224822Z,2025,role,Forward | Lower usage,ast40,AST_40,312,312,True,True,True,True
+20261128T224822Z,2025,role,Forward | Lower usage,tov,turnover_pct_display,312,312,True,True,True,True
+20261128T224822Z,2025,role,Forward | Lower usage,fingerprint_total_per100,fingerprint_impact_total_per100,312,312,True,True,True,True
+20261128T224822Z,2025,role,Forward | Typical usage,efg,EFG,321,321,True,True,True,True
+20261128T224822Z,2025,role,Forward | Typical usage,ast40,AST_40,321,321,True,True,True,True
+20261128T224822Z,2025,role,Forward | Typical usage,tov,turnover_pct_display,321,321,True,True,True,True
+20261128T224822Z,2025,role,Forward | Typical usage,fingerprint_total_per100,fingerprint_impact_total_per100,321,321,True,True,True,True
+20261128T224822Z,2025,role,Forward | Higher usage,efg,EFG,312,312,True,True,True,True
+20261128T224822Z,2025,role,Forward | Higher usage,ast40,AST_40,312,312,True,True,True,True
+20261128T224822Z,2025,role,Forward | Higher usage,tov,turnover_pct_display,312,312,True,True,True,True
+20261128T224822Z,2025,role,Forward | Higher usage,fingerprint_total_per100,fingerprint_impact_total_per100,312,312,True,True,True,True
+20261128T224822Z,2025,position,Guard,usage,usage_pct,2052,2052,True,True,True,True
+20261128T224822Z,2025,position,Guard,efg,EFG,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,ast40,AST_40,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,reb40,REB_40,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,ftr,FTR,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,tov,turnover_pct_display,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,assisted_rate,assisted_rate_pct,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,fingerprint_off_per100,fingerprint_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,fingerprint_def_per100,fingerprint_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,position,Guard,fingerprint_total_per100,fingerprint_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,role,Guard | Lower usage,efg,EFG,677,677,True,True,True,True
+20261128T224822Z,2025,role,Guard | Lower usage,ast40,AST_40,677,677,True,True,True,True
+20261128T224822Z,2025,role,Guard | Lower usage,tov,turnover_pct_display,677,677,True,True,True,True
+20261128T224822Z,2025,role,Guard | Lower usage,fingerprint_total_per100,fingerprint_impact_total_per100,677,677,True,True,True,True
+20261128T224822Z,2025,role,Guard | Typical usage,efg,EFG,698,698,True,True,True,True
+20261128T224822Z,2025,role,Guard | Typical usage,ast40,AST_40,698,698,True,True,True,True
+20261128T224822Z,2025,role,Guard | Typical usage,tov,turnover_pct_display,698,698,True,True,True,True
+20261128T224822Z,2025,role,Guard | Typical usage,fingerprint_total_per100,fingerprint_impact_total_per100,698,698,True,True,True,True
+20261128T224822Z,2025,role,Guard | Higher usage,efg,EFG,677,677,True,True,True,True
+20261128T224822Z,2025,role,Guard | Higher usage,ast40,AST_40,677,677,True,True,True,True
+20261128T224822Z,2025,role,Guard | Higher usage,tov,turnover_pct_display,677,677,True,True,True,True
+20261128T224822Z,2025,role,Guard | Higher usage,fingerprint_total_per100,fingerprint_impact_total_per100,677,677,True,True,True,True
+20261128T224822Z,2025,position,Unknown,usage,usage_pct,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,reb40,REB_40,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,ftr,FTR,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,assisted_rate,assisted_rate_pct,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,fingerprint_off_per100,fingerprint_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,fingerprint_def_per100,fingerprint_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Unknown,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Lower usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Lower usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Lower usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Lower usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Typical usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Typical usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Typical usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Typical usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Higher usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Higher usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Higher usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Unknown | Higher usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,usage,usage_pct,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,reb40,REB_40,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,ftr,FTR,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,assisted_rate,assisted_rate_pct,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,fingerprint_off_per100,fingerprint_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,fingerprint_def_per100,fingerprint_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Wing,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Lower usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Lower usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Lower usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Lower usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Typical usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Typical usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Typical usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Typical usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Higher usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Higher usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Higher usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Wing | Higher usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,usage,usage_pct,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,reb40,REB_40,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,ftr,FTR,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,assisted_rate,assisted_rate_pct,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,fingerprint_off_per100,fingerprint_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,fingerprint_def_per100,fingerprint_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,position,Hybrid,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Lower usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Lower usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Lower usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Lower usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Typical usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Typical usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Typical usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Typical usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Higher usage,efg,EFG,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Higher usage,ast40,AST_40,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Higher usage,tov,turnover_pct_display,0,0,False,False,,
+20261128T224822Z,2025,role,Hybrid | Higher usage,fingerprint_total_per100,fingerprint_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Center,skill:2pt:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:2pt:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:2pt:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:2ptShooting:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:2ptShooting:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:2ptShooting:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:3pt:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:3pt:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:3pt:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:3ptShooting:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:3ptShooting:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:3ptShooting:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:assist:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:assist:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:assist:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:badpass:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:badpass:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:badpass:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:corner:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:corner:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:corner:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:cutting:off,skill_impact_off_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:cutting:def,skill_impact_def_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:cutting:total,skill_impact_total_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:driving:off,skill_impact_off_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:driving:def,skill_impact_def_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:driving:total,skill_impact_total_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:fade:off,skill_impact_off_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:fade:def,skill_impact_def_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:fade:total,skill_impact_total_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:fastbreak:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:fastbreak:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:fastbreak:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:floating:off,skill_impact_off_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:floating:def,skill_impact_def_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:floating:total,skill_impact_total_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:foul:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:foul:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:foul:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:freethrow:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:freethrow:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:freethrow:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:hook:off,skill_impact_off_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:hook:def,skill_impact_def_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:hook:total,skill_impact_total_per100,143,143,False,False,,
+20261128T224822Z,2025,skill,Center,skill:layup:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:layup:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:layup:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:mid:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:mid:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:mid:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:putback:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:putback:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:putback:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:rebound:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:rebound:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:rebound:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:rim:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:rim:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:rim:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:turnover:off,skill_impact_off_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:turnover:def,skill_impact_def_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Center,skill:turnover:total,skill_impact_total_per100,143,143,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:2pt:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:2pt:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:2pt:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:2ptShooting:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:2ptShooting:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:2ptShooting:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:3pt:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:3pt:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:3pt:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:3ptShooting:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:3ptShooting:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:3ptShooting:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:assist:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:assist:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:assist:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:badpass:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:badpass:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:badpass:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:corner:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:corner:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:corner:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:cutting:off,skill_impact_off_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:cutting:def,skill_impact_def_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:cutting:total,skill_impact_total_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:driving:off,skill_impact_off_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:driving:def,skill_impact_def_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:driving:total,skill_impact_total_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:fade:off,skill_impact_off_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:fade:def,skill_impact_def_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:fade:total,skill_impact_total_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:fastbreak:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:fastbreak:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:fastbreak:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:floating:off,skill_impact_off_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:floating:def,skill_impact_def_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:floating:total,skill_impact_total_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:foul:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:foul:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:foul:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:freethrow:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:freethrow:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:freethrow:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:hook:off,skill_impact_off_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:hook:def,skill_impact_def_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:hook:total,skill_impact_total_per100,945,945,False,False,,
+20261128T224822Z,2025,skill,Forward,skill:layup:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:layup:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:layup:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:mid:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:mid:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:mid:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:putback:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:putback:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:putback:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:rebound:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:rebound:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:rebound:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:rim:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:rim:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:rim:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:turnover:off,skill_impact_off_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:turnover:def,skill_impact_def_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Forward,skill:turnover:total,skill_impact_total_per100,945,945,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:2pt:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:2pt:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:2pt:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:2ptShooting:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:2ptShooting:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:2ptShooting:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:3pt:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:3pt:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:3pt:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:3ptShooting:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:3ptShooting:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:3ptShooting:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:assist:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:assist:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:assist:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:badpass:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:badpass:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:badpass:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:corner:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:corner:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:corner:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:cutting:off,skill_impact_off_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:cutting:def,skill_impact_def_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:cutting:total,skill_impact_total_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:driving:off,skill_impact_off_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:driving:def,skill_impact_def_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:driving:total,skill_impact_total_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:fade:off,skill_impact_off_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:fade:def,skill_impact_def_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:fade:total,skill_impact_total_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:fastbreak:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:fastbreak:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:fastbreak:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:floating:off,skill_impact_off_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:floating:def,skill_impact_def_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:floating:total,skill_impact_total_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:foul:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:foul:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:foul:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:freethrow:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:freethrow:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:freethrow:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:hook:off,skill_impact_off_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:hook:def,skill_impact_def_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:hook:total,skill_impact_total_per100,2054,2054,False,False,,
+20261128T224822Z,2025,skill,Guard,skill:layup:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:layup:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:layup:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:mid:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:mid:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:mid:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:putback:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:putback:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:putback:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:rebound:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:rebound:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:rebound:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:rim:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:rim:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:rim:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:turnover:off,skill_impact_off_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:turnover:def,skill_impact_def_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Guard,skill:turnover:total,skill_impact_total_per100,2054,2054,True,True,True,True
+20261128T224822Z,2025,skill,Unknown,skill:2pt:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:2pt:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:2pt:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:2ptShooting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:2ptShooting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:2ptShooting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:3pt:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:3pt:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:3pt:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:3ptShooting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:3ptShooting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:3ptShooting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:assist:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:assist:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:assist:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:badpass:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:badpass:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:badpass:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:corner:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:corner:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:corner:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:cutting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:cutting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:cutting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:driving:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:driving:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:driving:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:fade:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:fade:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:fade:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:fastbreak:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:fastbreak:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:fastbreak:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:floating:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:floating:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:floating:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:foul:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:foul:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:foul:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:freethrow:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:freethrow:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:freethrow:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:hook:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:hook:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:hook:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:layup:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:layup:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:layup:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:mid:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:mid:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:mid:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:putback:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:putback:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:putback:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:rebound:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:rebound:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:rebound:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:rim:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:rim:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:rim:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:turnover:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:turnover:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Unknown,skill:turnover:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:2pt:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:2pt:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:2pt:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:2ptShooting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:2ptShooting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:2ptShooting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:3pt:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:3pt:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:3pt:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:3ptShooting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:3ptShooting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:3ptShooting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:assist:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:assist:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:assist:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:badpass:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:badpass:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:badpass:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:corner:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:corner:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:corner:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:cutting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:cutting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:cutting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:driving:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:driving:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:driving:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:fade:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:fade:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:fade:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:fastbreak:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:fastbreak:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:fastbreak:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:floating:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:floating:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:floating:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:foul:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:foul:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:foul:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:freethrow:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:freethrow:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:freethrow:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:hook:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:hook:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:hook:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:layup:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:layup:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:layup:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:mid:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:mid:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:mid:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:putback:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:putback:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:putback:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:rebound:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:rebound:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:rebound:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:rim:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:rim:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:rim:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:turnover:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:turnover:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Wing,skill:turnover:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:2pt:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:2pt:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:2pt:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:2ptShooting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:2ptShooting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:2ptShooting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:3pt:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:3pt:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:3pt:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:3ptShooting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:3ptShooting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:3ptShooting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:assist:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:assist:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:assist:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:badpass:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:badpass:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:badpass:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:corner:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:corner:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:corner:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:cutting:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:cutting:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:cutting:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:driving:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:driving:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:driving:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:fade:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:fade:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:fade:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:fastbreak:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:fastbreak:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:fastbreak:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:floating:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:floating:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:floating:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:foul:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:foul:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:foul:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:freethrow:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:freethrow:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:freethrow:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:hook:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:hook:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:hook:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:layup:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:layup:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:layup:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:mid:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:mid:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:mid:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:putback:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:putback:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:putback:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:rebound:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:rebound:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:rebound:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:rim:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:rim:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:rim:total,skill_impact_total_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:turnover:off,skill_impact_off_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:turnover:def,skill_impact_def_per100,0,0,False,False,,
+20261128T224822Z,2025,skill,Hybrid,skill:turnover:total,skill_impact_total_per100,0,0,False,False,,

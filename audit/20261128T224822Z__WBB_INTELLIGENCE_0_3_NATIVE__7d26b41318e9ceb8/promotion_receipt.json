@@ -1,0 +1,16 @@
+{
+  "comparison_status": "NO_PRIOR_REMOTE_ACCEPTED_RELEASE",
+  "expected_remote_head": "d40a73f8c537832498d68228cb4d691d034fe275",
+  "feed_parity_receipt_sha256": "d38258f758e74c85c81b7370d8b3f10f3a0e55eb9f910869cb50923c90cbc42c",
+  "intelligence_summary_sha256": "5543174354cd18b94010b970663d249f951499eb8b371d61ec27cbafc5a35ea2",
+  "intelligence_verification": {
+    "files": 14,
+    "max_bytes": 2519,
+    "status": "FEED_INTEGRITY_PASS"
+  },
+  "parity_receipt_sha256": "0213eef271561d6bc48a243cf86d2afd31307ee49a0236306299cf9b3b9048dd",
+  "release_id": "20261128T224822Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
+  "revision": 1,
+  "scope": "NATIVE_PROVISIONAL_ONLY",
+  "status": "ACCEPTED_PROVISIONAL"
+}

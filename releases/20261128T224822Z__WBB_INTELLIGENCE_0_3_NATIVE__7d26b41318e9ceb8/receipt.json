@@ -1,0 +1,76 @@
+{
+  "combined_denominator_authorized": false,
+  "context_sha256": {
+    "references/Basketball_Analytics_Knowledge_Context_v0.1.json": "9b66cc37c3dece8d5b834542660f417ee1640f033b5306101ead736a31c710df",
+    "references/ESPN_Profile_Studio_Role_Offense_Context_v1_0.xlsx": "4c99458d693c1a4c414dead2a5e7d6c9d050ae4751222093b8107fb81bbfbe41",
+    "references/MART03_Functional_Evidence_Dictionary_v1_0.xlsx": "5227a04493854c50a61cbf9abd009cd5ff1cb27bf864db1f2fa793e921fba89a",
+    "references/metric_eligibility_registry.csv": "4a13b616c7fe43fd25318dd82186c6ac5829074ec83afa8c2bb7f5d6d7bf9e00",
+    "references/peer_benchmark_rules_v2.json": "d411fe5bd5b4e984d5e691667259306a908667c171e468667aa2b84f1a079228"
+  },
+  "context_version": "WBB_INTELLIGENCE_0.2_NATIVE",
+  "engine_sha256": "7d26b41318e9ceb84e97d624bf1d06dffbe9928de2ce1d8d0264d72d8a3ed583",
+  "engine_version": "WBB_INTELLIGENCE_0.3_NATIVE",
+  "output_sha256": {
+    "season=2025/enhanced_players.csv": "be49b7c12f025e697a3de85bb113c4af4709a5007644f60b16f0616489f2bcc0",
+    "season=2025/film_review_topics.csv": "92652156315440141cfd26def95c9ec0e8907c5384db47ab776f5ecc08a7d864",
+    "season=2025/reference_verification.csv": "64331514ac9d8099a0d4c1dccad7eff7d5ab6b8ec2d1b06448ee106775734ef9",
+    "season=2026/enhanced_players.csv": "5db1e5e64c1f23a065c5c9e6de334168f91413f5c38bd13628068671dc4f787c",
+    "season=2026/film_review_topics.csv": "f0d6dd19f76ed277e7dc51ccda71ff090c8286b0910bbeaa7483ffbb9a0d62f4",
+    "season=2026/reference_verification.csv": "b9655add19b1d443c7ecea53855cfa7878f1d176b04601bc18d56912cf300d9f",
+    "source_manifest.json": "a8dc404964c51b8caafc9b8c5a3638539fa917e3957a1ff02f4dbef5b30c32ba"
+  },
+  "production_authorized": false,
+  "publication_binding": {
+    "artifact_id": 15285470181,
+    "binding_type": "UPSTREAM_RUN_ARTIFACT",
+    "manifest_sha256": "a8dc404964c51b8caafc9b8c5a3638539fa917e3957a1ff02f4dbef5b30c32ba",
+    "publication_sha": "8027e3160291df5260b2430acd50994fc4f6a0aa",
+    "published": true,
+    "repository": "kbsmd-sportsmusicdata/wcbb-espn-analytics-pipeline",
+    "source_run_id": "20261128T224822Z",
+    "upstream_conclusion": "success",
+    "upstream_head_sha": "cfc859bc9e1ed373f33e028d1af6207acd4e89b9",
+    "upstream_run_attempt": 1,
+    "upstream_run_id": "46198414359",
+    "upstream_run_url": "https://github.com/kbsmd-sportsmusicdata/wcbb-espn-analytics-pipeline/actions/runs/46198414359"
+  },
+  "reader": "pyarrow",
+  "release_id": "20261128T224822Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
+  "scope": "NATIVE_PROVISIONAL_ONLY",
+  "seasons": [
+    {
+      "api_season": 2025,
+      "eligible": 3142,
+      "film_topic_players": 2538,
+      "film_topic_records": 7069,
+      "players": 4677,
+      "references": 510,
+      "retrieval_utc": "2026-11-24T01:24:45Z",
+      "skills": 98217,
+      "valid_references": 210
+    },
+    {
+      "api_season": 2026,
+      "eligible": 2295,
+      "film_topic_players": 1842,
+      "film_topic_records": 5172,
+      "players": 4579,
+      "references": 510,
+      "retrieval_utc": "2026-11-28T22:48:21Z",
+      "skills": 96159,
+      "valid_references": 198
+    }
+  ],
+  "source_commit": "8027e3160291df5260b2430acd50994fc4f6a0aa",
+  "source_input_sha256": {
+    "season=2025/peer_benchmark_reference.parquet": "1e646288ce3f4e897b413007f428f142b25cab218edb0d0975148f833741af4f",
+    "season=2025/player_peer_features.parquet": "9db398715fbc215d38fc4fa6114ad90d24d9ae21dfc64fd6ca8a0f9ed1eec359",
+    "season=2025/player_skill_peer_features.parquet": "3e055eabdbaa9d5b06a4fd9a9a90ae12a5eef05ff63a8c0e059bc141fe368db9",
+    "season=2026/peer_benchmark_reference.parquet": "1390940d53dbc01bc13b0b53cadce05e161e0f2570277f3e788b0a756f5d1a23",
+    "season=2026/player_peer_features.parquet": "015d294c65c5961850523ae01b762f8596d806ecb5c427948d6e0a109ff83fc1",
+    "season=2026/player_skill_peer_features.parquet": "43d1b251a6b73ea6134e1ad3fb0533165907407d3a8ed90120fe69ad0de5b73e"
+  },
+  "source_manifest_sha256": "a8dc404964c51b8caafc9b8c5a3638539fa917e3957a1ff02f4dbef5b30c32ba",
+  "source_run_id": "20261128T224822Z",
+  "status": "STAGED_PROVISIONAL"
+}
