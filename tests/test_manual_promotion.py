@@ -320,9 +320,25 @@ def test_competing_push_is_not_overwritten_or_retried(validation, store, tmp_pat
     monkeypatch.setattr(m, 'api_json', observe)
     result = m.publish(writer, plan_dir, validation, 'a' * 40)
     assert result['status'] == 'REMOTE_PROMOTION_UNCONFIRMED'
-    assert result['promotion_performed'] is False and result['push_exit_code'] != 0
+    assert result['promotion_performed'] is None and result['promotion_confirmed'] is False and result['push_exit_code'] != 0
     assert git(bare, 'rev-parse', 'refs/heads/analytics-state') == rival
     assert len(reads) == 2
+
+
+def test_successful_push_with_missing_confirmation_is_unknown(validation, store, tmp_path, monkeypatch):
+    import manual_promotion as m
+    plan, plan_dir, bare, writer = writer_fixture(validation, store, tmp_path, monkeypatch)
+    reads = []
+    def observe(path):
+        reads.append(path)
+        if len(reads) == 1:
+            return {'object': {'sha': plan['expected_state_sha']}}
+        raise OSError('Synthetic confirmation outage')
+    monkeypatch.setattr(m, 'api_json', observe)
+    result = m.publish(writer, plan_dir, validation, 'a' * 40)
+    assert git(bare, 'rev-parse', 'refs/heads/analytics-state') == plan['candidate_state_sha']
+    assert result['status'] == 'REMOTE_PROMOTION_UNCONFIRMED' and result['push_exit_code'] == 0
+    assert result['promotion_performed'] is None and result['promotion_confirmed'] is False
 
 
 def test_high_water_duplicate_after_rollback_stays_suppressed(validation, store, tmp_path):
