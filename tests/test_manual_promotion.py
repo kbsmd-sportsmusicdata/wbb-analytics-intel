@@ -179,6 +179,7 @@ def test_hidden_bypass_is_owner_attested_and_version_drift_blocks():
         rules=[{'type': 'deletion'}], bypass_actors=[])
     visible = {k: v for k, v in attested.items() if k != 'bypass_actors'}
     m.verify_attestation(visible, attested, [])
+    m.verify_attestation(dict(visible, updated_at='2026-11-27T16:00:00-08:00'), attested, [])
     with pytest.raises(Blocked, match='PROTECTION_DRIFT'):
         m.verify_attestation(dict(visible, updated_at='2026-11-28T01:00:00Z'), attested, [])
     with pytest.raises(Blocked, match='OWNER_ATTESTATION'):

@@ -91,8 +91,13 @@ def verify_attestation(visible, attested, expected_bypass):
     # GitHub deliberately omits bypass_actors from read-only responses.
     req('bypass_actors' in attested and attested['bypass_actors'] == expected_bypass,
         'OWNER_ATTESTATION_MISSING_OR_INVALID')
-    keys = ('id', 'updated_at', 'target', 'source_type', 'source', 'enforcement', 'conditions', 'rules')
+    keys = ('id', 'target', 'source_type', 'source', 'enforcement', 'conditions', 'rules')
     req(all(visible.get(k) == attested.get(k) for k in keys), 'PROTECTION_DRIFT')
+    try:
+        times = [dt.datetime.fromisoformat(x['updated_at'].replace('Z', '+00:00')) for x in (visible, attested)]
+    except (KeyError, TypeError, ValueError, AttributeError):
+        req(False, 'PROTECTION_DRIFT')
+    req(all(x.tzinfo is not None for x in times) and times[0] == times[1], 'PROTECTION_DRIFT')
 
 
 def writer_attestation(required=False):
