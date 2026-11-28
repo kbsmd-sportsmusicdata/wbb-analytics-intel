@@ -1,0 +1,75 @@
+{
+  "repository": "kbsmd-sportsmusicdata/wbb-analytics-intel",
+  "verification": "Owner-authenticated API snapshot; read-only jobs compare public fields and version, not hidden bypass lists",
+  "rulesets": [
+    {
+      "id": 28291605,
+      "name": "analytics-state history integrity",
+      "updated_at": "2026-11-28T04:44:33.033-08:00",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "kbsmd-sportsmusicdata/wbb-analytics-intel",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/analytics-state"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        }
+      ],
+      "bypass_actors": []
+    },
+    {
+      "id": 28292906,
+      "name": "main reviewed changes",
+      "updated_at": "2026-11-28T05:32:15.568-08:00",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "kbsmd-sportsmusicdata/wbb-analytics-intel",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/main"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": false,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": true,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": [
+              "rebase",
+              "squash",
+              "merge"
+            ]
+          }
+        }
+      ],
+      "bypass_actors": []
+    }
+  ]
+}

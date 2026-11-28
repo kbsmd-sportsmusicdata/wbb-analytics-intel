@@ -1,33 +1,18 @@
-# Proposed repository settings
+# Current public-repository controls
 
-These are review files, not applied settings. No settings mutation script is included.
+The owner elected public visibility and single-maintainer pull requests on November 28, 2026. Historical preinstallation evidence remains unchanged. Current settings are verified remotely; JSON files alone are not proof of enforcement.
 
-## Parity variables
+- `state-integrity.ruleset.json`: deletion and force-push blocked, empty bypass list. Never add a writer bypass to this history rule.
+- `main-review.ruleset.json`: pull requests and resolved conversations, deletion and force-push blocked, zero independent approvals and empty bypass list. Another trusted reviewer is needed before changing required approvals to one. The current manual main validation is not a required PR status check.
+- `config/manual_protection_attestation.json`: owner-authenticated rule versions and full bypass snapshots. Read-only jobs compare visible fields and versions; changed rules need renewed owner verification.
+- Dedicated updater rule 28294296 is currently active with no bypass actors, locking state updates. After installing the state writer App, allow only its actual App ID to bypass the separate `update` restriction on `analytics-state`. GitHub rejected built-in Actions App 15368 for this purpose; no unsupported bypass was installed.
 
-Install the three values from `repository-variables.json` in **wbb-analytics-intel**, then set `WBB_ENGINE_SHA` separately to the reviewed installed commit. `engine-binding.json` intentionally has no value because no installation commit exists. The workflow requires both automation flags to equal the string `false`.
+All built-in job tokens request only Contents read and Actions read. The approved publication job uses the pinned official App-token action to mint a separate single-repository Contents-write token after inspection and environment approval. App Metadata read is implicit. The App receives no Actions, Pull requests, Workflows or Administration permission; no personal token is used.
 
-The original full candidate expects variables in the ingestion repository. That placement is not used by the new private-host parity workflow. Do not bulk-copy the original instructions into the public repository.
+Configure the main-only `analytics-promotion` environment with the owner as required reviewer and administrator bypass disabled. Self-review is permitted intentionally for this sole-maintainer deployment. Store the App key only as its environment secret. See [STATE_WRITER_SETUP.md](../STATE_WRITER_SETUP.md).
 
-## Actions settings
+A token is repository-scoped, not intrinsically branch-scoped. The dedicated updater restriction, protected main, immutable plan verifier and fixed state destination provide the branch controls. A normal push alone does not enforce append-only file contents; the operational wrapper independently checks exact candidate bytes, regenerated feed, prior history prefix, complete file inventory and pointer chain.
 
-Keep default workflow permissions read-only and PR creation/approval disabled. The prepared workflow explicitly grants only `contents: read`. No custom secret or private reusable-workflow access is needed. Its actions are pinned to verified full commits. A later approved settings change can restrict allowed actions to `actions/checkout`, `actions/setup-python` and `actions/upload-artifact` and require full commit pins; no such change was made here. The workflow's own receipt retention is 14 days.
+Both automatic flags remain false, all workflow events are manual dispatch only, and receipt retention is 14 days. Preparation cannot initialize remote state or authorize publication. The owner must separately review the exact plan digest and approve the environment job.
 
-## State and engine controls for later approval
-
-`state-integrity.ruleset.json` proposes no force pushes or branch deletion and has no bypass actors. Verify that GitHub actually enforces it for this private repository; the current UI says it will not. Keep this integrity rule separate from any writer bypass rule, so a future approved writer cannot bypass history protection.
-
-This file alone does **not** restrict ordinary state updates to an authorized writer. Before promotion, configure a separate update restriction allowing only the dedicated approved identity, after its actual App identity is known. No fictitious App ID or broad administrator bypass has been supplied. A contents-write token can otherwise write more than `analytics-state`.
-
-`main-review.ruleset.json` proposes review before engine changes, no branch deletion or force pushes, stale-review dismissal and approval by someone other than the latest pusher. An independent authorized reviewer is required; the repository owner's own review cannot satisfy the intended separation. This is a future control proposal, not a prerequisite for the present local read-only parity checks. Do not name a required status check that no workflow actually produces; the parity workflow is deliberately manual-only.
-
-After approval and supported enforcement, seed `analytics-state` using only `state-branch-seed/README.md`, preserving its separation from the engine tree. No state pointer exists before an explicitly authorized first fresh release.
-
-Non-force pushes and branch rules protect history, but do not enforce append-only file paths by themselves: an ordinary commit could still edit a prior release. The engine's immutable-release checks, restricted writer identity and reviewed workflow remain required. Recovery/rollback updates pointers with an audit trail and never deletes historical releases.
-
-## Protected promotion is unresolved
-
-Do not assume that an environment name creates required-reviewer enforcement. Private environment support and private deployment-review support have different plan entitlements. Resolve the current private-rule enforcement warning and the approval mechanism before provisioning a write credential. The parity overlay has no promotion job or environment reference and needs neither control.
-
-`credentials.json` describes minimal future permissions by repository and purpose. It contains no credential values. Event dispatch, if chosen for future cross-repository orchestration, needs its own separately reviewed permissions and is not part of this package.
-
-References: [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [fine-grained tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+Repository variables are captured per workflow execution. Live main and protection versions are rechecked before publishing; a changed pin variable is not assumed to cancel a queued run. Reject/cancel the run to revoke authorization, and revoke the App key/installation to revoke the credential.

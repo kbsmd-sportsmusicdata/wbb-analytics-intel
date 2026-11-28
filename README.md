@@ -1,26 +1,23 @@
 # WBB Analytics Intel
 
-Governed NCAA Division I women's basketball analytics engine in the private repository `kbsmd-sportsmusicdata/wbb-analytics-intel`.
+Governed NCAA Division I women's basketball analytics in `kbsmd-sportsmusicdata/wbb-analytics-intel`. The owner elected to keep this repository **public** on November 28, 2026. Engine code, reference workbooks, accepted fixture, Actions logs/artifacts and future accepted state are publicly readable.
 
-This AUTO-08 installation includes the v0.3.1 native calculations, governed references, 61 original control tests plus one release-ID regression test, the exact accepted v0.2 archive, and a manual workflow for parity and read-only fresh validation. Release IDs now use underscores in the version component so the existing strict state verifier accepts generated candidates. Validation requires 62 passing tests, 12 native comparisons and 12 independent feed checks. Fresh validation can consume a successful source refresh's run-bound publication artifact; it does not promote the candidate.
+The v0.3.1 native calculations and governed inputs remain unchanged. The staging runner has a release-ID compatibility repair. All manual validation runs check the original controls, release-ID regression, promotion controls, 12 native comparisons and 12 independent feed checks with Python 3.11/PyArrow 22.
 
-Start with [the next steps and parity runbook](docs/auto08/NEXT_STEPS.md). Preinstallation topology and control findings are recorded in [the inspection report](docs/auto08/INSPECTION_REPORT.md).
-
-## Repository layout
+Start with [the current runbook](docs/auto08/NEXT_STEPS.md) and [writer setup](docs/auto08/STATE_WRITER_SETUP.md). Earlier inspection reports and preinstallation receipts are historical evidence; their private-repository assumptions do not describe the current deployment.
 
 | Location | Purpose |
 |---|---|
-| `main` | Reviewed engine, references, tests, original fixture and manual parity workflow |
-| `analytics-state` | Separate storage branch for accepted releases; never merge it into `main` or merge `main` into it |
-| `engine/`, `config/`, `references/` | Candidate native calculations and governed inputs, with a release-ID compatibility repair in the staging runner |
-| `tests/` | Original 61 control tests plus one generated-ID/state-verification regression test |
-| `fixtures/v02.zip` | Exact accepted v0.2 reference archive |
-| `auto08/` | Installation integrity manifest and read-only fixture verifier |
-| `.github/workflows/wbb-parity-only.yml` | Manual dispatch only; mandatory parity, optional fresh validation, read-only token and private receipts |
-| `docs/auto08/` | Runbook, contracts, proposed controls and preinstallation evidence |
+| `main` | Reviewed engine and manual workflows; changes require a pull request |
+| `analytics-state` | Separate accepted-state storage; never merge it into `main` or merge `main` into it |
+| `engine/`, `config/`, `references/` | Native engine, governed inputs and owner-verified protection snapshot |
+| `fixtures/v02.zip` | Exact accepted v0.2 reference archive, SHA-256 verified |
+| `auto08/` | Installation integrity verifier and manifest |
+| `wbb-parity-only.yml` | Read-only manual parity/fresh validation, with an explicit owner-only PR review path |
+| `wbb-promote-manual.yml` | Manual prepare, inspect, then separately approved publication of an exact plan |
 
-Run `python3 auto08/verify_installation.py` to check the installed files and original archive. No custom credential is required for parity. The workflow requires repository variables identifying this exact repository, the reviewed installed commit, and `WBB_AUTO_VALIDATE=false` / `WBB_AUTO_PROMOTE=false`.
+Both automatic flags remain `false`. Preparing a promotion plan commits only in a temporary checkout and uploads a review artifact; it does not update accepted state. Publication requires a reviewed plan digest, a configured dedicated GitHub App state writer, a main-only approval environment, and the owner's separate approval. A plan made before writer setup must be regenerated afterwards.
 
-The state branch is not a pull request branch. Its separate contents are intentional. After any approved change to `main`, refresh hashes for reviewed files in `auto08/installation_manifest.json`, verify the installation, and update `WBB_ENGINE_SHA` to the final new commit before another parity run.
+The built-in `GITHUB_TOKEN` is read-only in every job. Only the approved publication job can access the App key stored in its protected environment and mint a short-lived, single-repository Contents-write token. A separate update restriction must permit that actual App ID only; main and state history rules retain empty bypass lists. No personal token or writer Administration/Workflows permission is required.
 
-Native provisional scope and all MART04 restrictions remain in force. Production use, confirmed roles, combined denominators and prospect rankings are not authorized. No automatic trigger, state writer or promotion job is installed.
+Run `python3 auto08/verify_installation.py` to check the installed files, manual-only workflow inventory and original accepted archive. After a reviewed main merge, deliberately update `WBB_ENGINE_SHA` to the final merge commit before dispatching. Native provisional scope and all MART04 restrictions remain in force: production use, confirmed roles, combined denominators and prospect rankings are not authorized.

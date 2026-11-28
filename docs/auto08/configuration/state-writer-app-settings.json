@@ -1,0 +1,23 @@
+{
+  "status": "REGISTRATION_BLUEPRINT_NOT_A_CREDENTIAL",
+  "suggested_name": "kbsmd-wbb-analytics-state-writer",
+  "homepage": "https://github.com/kbsmd-sportsmusicdata/wbb-analytics-intel",
+  "webhook_active": false,
+  "callback_urls": [],
+  "request_user_authorization_on_install": false,
+  "repository_permissions": {
+    "contents": "write",
+    "metadata": "read"
+  },
+  "organization_permissions": {},
+  "account_permissions": {},
+  "subscribed_events": [],
+  "installation_availability": "Only on this account",
+  "selected_repositories": [
+    "wbb-analytics-intel"
+  ],
+  "private_key_environment": "analytics-promotion",
+  "private_key_secret": "WBB_STATE_WRITER_APP_PRIVATE_KEY",
+  "app_id_variable": "WBB_STATE_WRITER_APP_ID",
+  "locked_updater_ruleset_id": 28294296
+}

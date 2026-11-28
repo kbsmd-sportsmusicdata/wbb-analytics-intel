@@ -1,4 +1,4 @@
-# Proposed installation only. Manual dispatch requires separate authorization.
+# Manual dispatch only. Review-branch runs cannot authorize promotion.
 name: WBB AUTO-08 manual validation
 
 on:
@@ -6,6 +6,10 @@ on:
     inputs:
       upstream_run_id:
         description: 'Optional successful source refresh run ID for fresh read-only validation'
+        type: string
+        required: false
+      reviewed_engine_sha:
+        description: 'PR review only: exact SHA on auto08/manual-promotion; leave blank on main'
         type: string
         required: false
 
@@ -19,11 +23,11 @@ concurrency:
 
 jobs:
   parity:
-    if: github.repository == 'kbsmd-sportsmusicdata/wbb-analytics-intel' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.repository == 'kbsmd-sportsmusicdata/wbb-analytics-intel' && github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/auto08/manual-promotion')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      ENGINE_SHA: ${{ vars.WBB_ENGINE_SHA }}
+      ENGINE_SHA: ${{ inputs.reviewed_engine_sha || vars.WBB_ENGINE_SHA }}
       SOURCE_SHA: ced59886b3ee183503f1697db3acd42ba562af52
     steps:
       - name: Require the reviewed installed commit
@@ -31,9 +35,16 @@ jobs:
           ANALYTICS_REPO: ${{ vars.WBB_ANALYTICS_REPOSITORY }}
           AUTO_VALIDATE: ${{ vars.WBB_AUTO_VALIDATE }}
           AUTO_PROMOTE: ${{ vars.WBB_AUTO_PROMOTE }}
+          INSTALLED_ENGINE_SHA: ${{ vars.WBB_ENGINE_SHA }}
+          REVIEWED_ENGINE_SHA: ${{ inputs.reviewed_engine_sha }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_REF" == 'refs/heads/main' ]]; then
+            [[ -z "$REVIEWED_ENGINE_SHA" && "$ENGINE_SHA" == "$INSTALLED_ENGINE_SHA" ]] || { echo '::error::Main requires the installed engine pin and no review override.'; exit 1; }
+          else
+            [[ "$GITHUB_REF" == 'refs/heads/auto08/manual-promotion' && "$GITHUB_ACTOR" == 'kbsmd-sportsmusicdata' && "$GITHUB_TRIGGERING_ACTOR" == 'kbsmd-sportsmusicdata' && "$REVIEWED_ENGINE_SHA" == "$GITHUB_SHA" ]] || { echo '::error::PR validation requires owner dispatch and the exact reviewed branch SHA.'; exit 1; }
+          fi
           if [[ "$ANALYTICS_REPO" != 'kbsmd-sportsmusicdata/wbb-analytics-intel' ]]; then
             echo '::error::ANALYTICS_REPOSITORY_MISMATCH: Set WBB_ANALYTICS_REPOSITORY to kbsmd-sportsmusicdata/wbb-analytics-intel.'
             exit 1
@@ -55,7 +66,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: kbsmd-sportsmusicdata/wbb-analytics-intel
-          ref: ${{ vars.WBB_ENGINE_SHA }}
+          ref: ${{ inputs.reviewed_engine_sha || vars.WBB_ENGINE_SHA }}
           path: intelligence
           persist-credentials: false
       - name: Verify installation and original accepted archive
@@ -143,7 +154,7 @@ jobs:
           ref: analytics-state
           path: validation-state
           persist-credentials: false
-      - name: Build and verify private candidate intelligence
+      - name: Build and verify provisional candidate intelligence
         if: steps.binding.outputs.sha != ''
         run: |
           set -euo pipefail
@@ -187,7 +198,7 @@ jobs:
               pointer_disposition='NOT_TOUCHED', promotion_performed=False,
               production_authorized=False, combined_denominator_authorized=False), indent=2) + '\n')
           PY
-      - name: Retain private review receipts
+      - name: Retain public review receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
