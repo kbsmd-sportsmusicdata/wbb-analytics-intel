@@ -6,7 +6,7 @@
     "references/metric_eligibility_registry.csv": "4a13b616c7fe43fd25318dd82186c6ac5829074ec83afa8c2bb7f5d6d7bf9e00",
     "references/peer_benchmark_rules_v2.json": "d411fe5bd5b4e984d5e691667259306a908667c171e468667aa2b84f1a079228"
   },
-  "high_water_run_id": "20261128T224822Z",
+  "high_water_run_id": "20261128T233319Z",
   "history": [
     {
       "action": "PROMOTE",
@@ -15,12 +15,20 @@
       "release_id": "20261128T224822Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
       "source_run_id": "20261128T224822Z",
       "timestamp": "2026-11-28T23:04:00.524794+00:00"
+    },
+    {
+      "action": "PROMOTE",
+      "prior_release_id": "20261128T224822Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
+      "receipt_sha256": "f62955cfd5bb6d811134f6eee366230611d411f4b58a5fb04fba8640c7745156",
+      "release_id": "20261128T233319Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
+      "source_run_id": "20261128T233319Z",
+      "timestamp": "2026-11-28T23:45:44.110131+00:00"
     }
   ],
-  "receipt_sha256": "20dd3aa41152d76909f56bc76abd2fa5d0f7846f8302bc634d2f97b89796c764",
-  "release_id": "20261128T224822Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
-  "revision": 1,
-  "source_run_id": "20261128T224822Z",
+  "receipt_sha256": "f62955cfd5bb6d811134f6eee366230611d411f4b58a5fb04fba8640c7745156",
+  "release_id": "20261128T233319Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
+  "revision": 2,
+  "source_run_id": "20261128T233319Z",
   "state_schema_version": 1,
   "status": "ACCEPTED_PROVISIONAL"
 }

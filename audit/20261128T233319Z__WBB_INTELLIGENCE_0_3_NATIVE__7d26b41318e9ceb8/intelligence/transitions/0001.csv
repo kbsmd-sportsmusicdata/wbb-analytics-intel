@@ -1,0 +1,11 @@
+api_season,player_id,team_id,transition,DISPLAY_NAME_old,TEAM_NAME_old,DISPLAY_NAME_new,TEAM_NAME_new,wx_native_exposure_eligible_old,wx_native_exposure_eligible_new,fingerprint_games_old,fingerprint_games_new,fingerprint_minutes_old,fingerprint_minutes_new,fingerprint_possessions_old,fingerprint_possessions_new
+2026,5107444,245,GAINED,Pien Steenbergen,Texas A&M,Pien Steenbergen,Texas A&M,False,True,7.0,8,107.4667,127.3333,188.9526,224.2062
+2026,5107760,2908,GAINED,Aubrie Kierscht,USC Upstate,Aubrie Kierscht,USC Upstate,False,True,5.0,6,111.6833,122.45,197.5072,216.4598
+2026,5240912,2429,GAINED,Alana Rouser,Charlotte,Alana Rouser,Charlotte,False,True,6.0,7,110.1167,127.0833,191.30027,220.30027
+2026,5243583,119,GAINED,Viki Matulevicius,Towson,Viki Matulevicius,Towson,False,True,7.0,8,122.0333,149.0,190.3738,232.3738
+2026,5311854,2429,GAINED,Isis Johnson-Musah,Charlotte,Isis Johnson-Musah,Charlotte,False,True,6.0,7,109.1167,124.8167,193.7466,220.7466
+2026,5314937,301,GAINED,Olivia Owens,San Diego,Olivia Owens,San Diego,False,True,4.0,5,119.4167,154.79999999999998,207.18039999999996,267.3722
+2026,5455532,245,GAINED,Rieyan DeSouze,Texas A&M,Rieyan DeSouze,Texas A&M,False,True,7.0,8,105.5833,112.4167,189.5870181818182,202.5870181818182
+2026,5457942,2908,GAINED,Haylie Lamonde,USC Upstate,Haylie Lamonde,USC Upstate,False,True,7.0,8,97.65,114.8667,173.96699999999998,205.967
+2026,5459240,119,ENTERED_OR_CHANGED_TEAM,,,Sam Donovan,Towson,,False,,1,,1.5167,,2.0
+2026,5459242,119,GAINED,Peyton White,Towson,Peyton White,Towson,False,True,7.0,8,120.35,132.5,188.77966700000005,209.01886700000003

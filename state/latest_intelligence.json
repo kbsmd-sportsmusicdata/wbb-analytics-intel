@@ -1,13 +1,13 @@
 {
   "combined_denominator_authorized": false,
   "production_authorized": false,
-  "promotion_receipt_sha256": "aeeb36ec11851aff4ee623bcbef8b214840e92a4219f563ec07b823c9949a153",
-  "release_id": "20261128T224822Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
-  "release_receipt_sha256": "20dd3aa41152d76909f56bc76abd2fa5d0f7846f8302bc634d2f97b89796c764",
-  "revision": 1,
+  "promotion_receipt_sha256": "eefbf6e9a35254b3d85454cfabcd0791b2e687375ab076b0c65aff542daf2920",
+  "release_id": "20261128T233319Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
+  "release_receipt_sha256": "f62955cfd5bb6d811134f6eee366230611d411f4b58a5fb04fba8640c7745156",
+  "revision": 2,
   "scope": "NATIVE_PROVISIONAL_ONLY",
-  "source_run_id": "20261128T224822Z",
+  "source_run_id": "20261128T233319Z",
   "status": "ACCEPTED_PROVISIONAL",
-  "summary_path": "audit/20261128T224822Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8/intelligence/summary.json",
-  "summary_sha256": "5543174354cd18b94010b970663d249f951499eb8b371d61ec27cbafc5a35ea2"
+  "summary_path": "audit/20261128T233319Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8/intelligence/summary.json",
+  "summary_sha256": "1ccb0d729e00af2e5e346fd9642f08c030b97821a91917b3088a757cf409a79c"
 }

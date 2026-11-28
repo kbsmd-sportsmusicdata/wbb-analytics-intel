@@ -1,0 +1,40 @@
+{
+  "current_receipt_sha256": "f62955cfd5bb6d811134f6eee366230611d411f4b58a5fb04fba8640c7745156",
+  "current_run": "20261128T233319Z",
+  "interpretation": "Cumulative snapshot movement, not matched-window growth; unknown provider model version and game set",
+  "output_sha256": {
+    "snapshot_change_ledger.csv": "3ad8cf9d7ddd8eeb8a929d2f4e68880e8450f24c85bcdc4021980e5c29408573",
+    "snapshot_change_summary.csv": "1a398125765d4657bc37aa43c54d3981829c9fea0b0266c621dee373a4856f3e"
+  },
+  "prior_receipt_sha256": "20dd3aa41152d76909f56bc76abd2fa5d0f7846f8302bc634d2f97b89796c764",
+  "prior_run": "20261128T224822Z",
+  "status": "PROVISIONAL_COMPARISON",
+  "summary": [
+    {
+      "api_season": 2025,
+      "both_eligible_compatible": 3142,
+      "entered": 0,
+      "entered_eligible": 0,
+      "exited": 0,
+      "exited_eligible": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_rows": 4677,
+      "old_rows": 4677,
+      "same_team_matched": 4677
+    },
+    {
+      "api_season": 2026,
+      "both_eligible_compatible": 2295,
+      "entered": 1,
+      "entered_eligible": 0,
+      "exited": 0,
+      "exited_eligible": 0,
+      "gained": 9,
+      "lost": 0,
+      "new_rows": 4580,
+      "old_rows": 4579,
+      "same_team_matched": 4579
+    }
+  ]
+}

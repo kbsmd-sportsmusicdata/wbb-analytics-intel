@@ -1,0 +1,17 @@
+{
+  "comparison_receipt_sha256": "af135388ae7342ca0a6ddd4b7b7f99c3a5094186a03b0f6b828324f98760e0a2",
+  "comparison_status": "PROVISIONAL_COMPARISON",
+  "expected_remote_head": "9f652e037e5753f80a74a361cc7877b8eaf69690",
+  "feed_parity_receipt_sha256": "d38258f758e74c85c81b7370d8b3f10f3a0e55eb9f910869cb50923c90cbc42c",
+  "intelligence_summary_sha256": "1ccb0d729e00af2e5e346fd9642f08c030b97821a91917b3088a757cf409a79c",
+  "intelligence_verification": {
+    "files": 18,
+    "max_bytes": 15964,
+    "status": "FEED_INTEGRITY_PASS"
+  },
+  "parity_receipt_sha256": "0213eef271561d6bc48a243cf86d2afd31307ee49a0236306299cf9b3b9048dd",
+  "release_id": "20261128T233319Z__WBB_INTELLIGENCE_0_3_NATIVE__7d26b41318e9ceb8",
+  "revision": 2,
+  "scope": "NATIVE_PROVISIONAL_ONLY",
+  "status": "ACCEPTED_PROVISIONAL"
+}
