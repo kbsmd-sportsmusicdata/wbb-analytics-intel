@@ -28,10 +28,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$ANALYTICS_REPO" == 'kbsmd-sportsmusicdata/wbb-analytics-intel' ]]
-          [[ "$ENGINE_SHA" =~ ^[a-f0-9]{40}$ ]]
-          [[ "$ENGINE_SHA" == "$GITHUB_SHA" ]]
-          [[ "$AUTO_VALIDATE" == 'false' && "$AUTO_PROMOTE" == 'false' ]]
+          if [[ "$ANALYTICS_REPO" != 'kbsmd-sportsmusicdata/wbb-analytics-intel' ]]; then
+            echo '::error::ANALYTICS_REPOSITORY_MISMATCH: Set WBB_ANALYTICS_REPOSITORY to kbsmd-sportsmusicdata/wbb-analytics-intel.'
+            exit 1
+          fi
+          if [[ ! "$ENGINE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+            echo '::error::ENGINE_PIN_INVALID: WBB_ENGINE_SHA must contain a reviewed full 40-character commit SHA.'
+            exit 1
+          fi
+          if [[ "$ENGINE_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::ENGINE_PIN_MISMATCH: WBB_ENGINE_SHA is $ENGINE_SHA, but this run uses $GITHUB_SHA. Review the new main commit, refresh the installation manifest for approved file changes, then update WBB_ENGINE_SHA before dispatching again."
+            exit 1
+          fi
+          if [[ "$AUTO_VALIDATE" != 'false' || "$AUTO_PROMOTE" != 'false' ]]; then
+            echo '::error::AUTOMATION_MUST_REMAIN_DISABLED: Set WBB_AUTO_VALIDATE and WBB_AUTO_PROMOTE to false for parity-only acceptance.'
+            exit 1
+          fi
+          echo "Reviewed engine pin matches this dispatch: $ENGINE_SHA"
       - name: Check out reviewed engine
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

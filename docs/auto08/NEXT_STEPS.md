@@ -50,3 +50,9 @@ An attempt receipt or green upload step alone is insufficient. Preserve failure 
 6. Complete connector retrieval, duplicate/failure/rollback/concurrency recovery, and two successful fresh cycles before considering automatic workflows or schedules.
 
 The `analytics-state` branch is a README-only seed. No accepted release, compact pointer, consumer acknowledgement or fresh production referral has been initialized.
+
+## Maintain the branch separation
+
+Do not open a pull request to merge `analytics-state` into `main`, and do not update the state branch by merging `main` into it. The state branch is a separate storage tree, not an unfinished code change. Its engine files and workflows belong only on `main`.
+
+After an approved code or documentation edit, review the complete diff, refresh the installation manifest for approved file changes, verify it, commit normally and set `WBB_ENGINE_SHA` to the final commit. The workflow deliberately rejects a dispatch using a different revision. `ENGINE_PIN_MISMATCH` identifies this case; rerunning the same historical run does not move it to a new commit, so dispatch a new run after updating the pin.
